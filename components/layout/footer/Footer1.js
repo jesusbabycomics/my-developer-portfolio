@@ -1,4 +1,6 @@
 
+"use client"
+
 import Link from "next/link"
 
 export default function Footer1() {
@@ -18,6 +20,15 @@ export default function Footer1() {
         "Website Maintenance"
     ]
 
+    const currentYear = new Date().getFullYear()
+
+    function scrollToTop() {
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        })
+    }
+
     return (
         <footer className="footer-version-one zindex1 position-relative">
             <div className="container">
@@ -26,11 +37,15 @@ export default function Footer1() {
                 <div className="footer-topversion-one pt-20 pb-20">
                     <div className="row gy-5 justify-content-between">
 
-                        {/* About / Brand */}
+                        {/* Brand and Introduction */}
                         <div className="col-xl-4 col-lg-4 col-md-6">
                             <div className="footer-widget">
 
-                                <Link href="/" className="brand-logo d-inline-block mb-5">
+                                <Link
+                                    href="/"
+                                    className="brand-logo d-inline-block mb-5"
+                                    aria-label="DEV home"
+                                >
                                     <span className="fw-bold white-clr fs-3">
                                         DEV<span style={{ color: "#16a34a" }}>.</span>
                                     </span>
@@ -41,9 +56,11 @@ export default function Footer1() {
                                 </h5>
 
                                 <p className="pra-clr mb-5">
-                                    I create modern, responsive and user-friendly
-                                    websites and web applications, combining
-                                    creative design with functional development.
+                                    I design and develop modern, responsive and
+                                    user-friendly websites and web applications.
+                                    My goal is to turn ideas into meaningful
+                                    digital experiences through creative design
+                                    and functional development.
                                 </p>
 
                                 <Link
@@ -65,23 +82,14 @@ export default function Footer1() {
 
                                 <h5 className="footer-title mb-xxl-7 mb-xl-6 mb-5">
                                     Quick Links
-                                    <svg
+                                    <span
                                         className="d-block mt-3"
-                                        width={83}
-                                        height={2}
-                                        viewBox="0 0 83 2"
-                                        fill="none"
-                                        xmlns="http://www.w3.org/2000/svg"
-                                    >
-                                        <line
-                                            y1={-1}
-                                            x2={83}
-                                            y2={-1}
-                                            transform="matrix(1 0 0 -1 0 0)"
-                                            stroke="#16a34a"
-                                            strokeWidth={2}
-                                        />
-                                    </svg>
+                                        style={{
+                                            width: "83px",
+                                            height: "2px",
+                                            backgroundColor: "#16a34a"
+                                        }}
+                                    />
                                 </h5>
 
                                 <ul className="link-footer d-grid gap-4">
@@ -109,23 +117,14 @@ export default function Footer1() {
 
                                 <h5 className="footer-title mb-xxl-7 mb-xl-6 mb-5">
                                     My Services
-                                    <svg
+                                    <span
                                         className="d-block mt-3"
-                                        width={83}
-                                        height={2}
-                                        viewBox="0 0 83 2"
-                                        fill="none"
-                                        xmlns="http://www.w3.org/2000/svg"
-                                    >
-                                        <line
-                                            y1={-1}
-                                            x2={83}
-                                            y2={-1}
-                                            transform="matrix(1 0 0 -1 0 0)"
-                                            stroke="#16a34a"
-                                            strokeWidth={2}
-                                        />
-                                    </svg>
+                                        style={{
+                                            width: "83px",
+                                            height: "2px",
+                                            backgroundColor: "#16a34a"
+                                        }}
+                                    />
                                 </h5>
 
                                 <ul className="link-footer d-grid gap-4">
@@ -153,23 +152,14 @@ export default function Footer1() {
 
                                 <h5 className="footer-title mb-xxl-7 mb-xl-6 mb-5">
                                     Get In Touch
-                                    <svg
+                                    <span
                                         className="d-block mt-3"
-                                        width={83}
-                                        height={2}
-                                        viewBox="0 0 83 2"
-                                        fill="none"
-                                        xmlns="http://www.w3.org/2000/svg"
-                                    >
-                                        <line
-                                            y1={-1}
-                                            x2={83}
-                                            y2={-1}
-                                            transform="matrix(1 0 0 -1 0 0)"
-                                            stroke="#16a34a"
-                                            strokeWidth={2}
-                                        />
-                                    </svg>
+                                        style={{
+                                            width: "83px",
+                                            height: "2px",
+                                            backgroundColor: "#16a34a"
+                                        }}
+                                    />
                                 </h5>
 
                                 <p className="pra-clr mb-5">
@@ -202,22 +192,27 @@ export default function Footer1() {
                 {/* Footer Bottom */}
                 <div className="footer-bottom-version-one d-sm-flex gap-sm-0 gap-4 d-grid align-items-center justify-content-sm-between justify-content-center bg2-clr px-xxl-7 px-6 py-xxl-6 py-xl-6 py-7 mb-xxl-10 mb-lg-9 mb-sm-8 mb-5">
 
-                    <Link href="/" className="footer-logov1 m-sm-0 m-auto">
+                    <Link
+                        href="/"
+                        className="footer-logov1 m-sm-0 m-auto"
+                        aria-label="DEV home"
+                    >
                         <span className="fw-bold white-clr fs-4">
                             DEV<span style={{ color: "#16a34a" }}>.</span>
                         </span>
                     </Link>
 
-                    <Link
-                        href="/"
-                        className="footer-topscroll d-center themebg"
-                        aria-label="Back to top"
+                    <button
+                        type="button"
+                        onClick={scrollToTop}
+                        className="footer-topscroll d-center themebg border-0"
+                        aria-label="Scroll back to top"
                     >
                         <i className="fas fa-arrow-up" />
-                    </Link>
+                    </button>
 
                     <p className="pra-clr text-center">
-                        © {new Date().getFullYear()} DEV. All Rights Reserved.
+                        © {currentYear} DEV. All Rights Reserved.
                     </p>
 
                 </div>
